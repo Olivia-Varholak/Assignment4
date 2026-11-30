@@ -30,12 +30,13 @@ includes user interface, server logic, visualizations, and data analysis of the
 South African Heart Disease study data.
 - **app.RMD:** The R Markdown file to knit and create a reproducible report for 
 the collaboration assignment.
+- **SAheart.data:** The dataset for the assignment that has records for participants,
+that includes various cardiovascular risk factors.
 - **README.md:** Document describing activities performed throughout the assignment 
 and instructions for running the Shiny application.
 
 **Assignment Links:**
 - **GitHub Repository:** github.com/Olivia-Varholak/Assignment4.git 
-- **Dataset Source:** hastie.su.domains/ElemStatLearn/datasets/SAheart.data 
 - **Shiny Application:**
 
 **Data Description:**

@@ -68,8 +68,8 @@ regression results.
 1. The GitHub repository was created by Olivia Varholak, where the app.R, 
 app.RMD, and README.md were populated. 
 2. Zaiba Shekh was invited to join the repository and cloned the repository into Rstudio. 
-3. In the main branch, Olivia read in and imported the South African Heart Disease 
-dataset as “heart_data” and ensured the data was properly loaded. Olivia defined 
+3. In the main branch, Olivia read in the South African Heart Disease dataset,
+saved the object as “heart_data”, and ensured the data was properly loaded. Olivia defined 
 the user interface for the application that draws a histogram, which includes a 
 sidebar, main panel, “Analyze” button, and displays of the interactive visualizations, 
 summary statistics, and logistic regression results. Olivia defined the server 

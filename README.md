@@ -30,12 +30,13 @@ includes user interface, server logic, visualizations, and data analysis of the
 South African Heart Disease study data.
 - **app.RMD:** The R Markdown file to knit and create a reproducible report for 
 the collaboration assignment.
+- **SAheart.data:** The dataset for the assignment that has records for participants,
+that includes various cardiovascular risk factors.
 - **README.md:** Document describing activities performed throughout the assignment 
 and instructions for running the Shiny application.
 
 **Assignment Links:**
 - **GitHub Repository:** github.com/Olivia-Varholak/Assignment4.git 
-- **Dataset Source:** hastie.su.domains/ElemStatLearn/datasets/SAheart.data 
 - **Shiny Application:**
 
 **Data Description:**
@@ -67,8 +68,8 @@ regression results.
 1. The GitHub repository was created by Olivia Varholak, where the app.R, 
 app.RMD, and README.md were populated. 
 2. Zaiba Shekh was invited to join the repository and cloned the repository into Rstudio. 
-3. In the main branch, Olivia read in and imported the South African Heart Disease 
-dataset as “heart_data” and ensured the data was properly loaded. Olivia defined 
+3. In the main branch, Olivia read in the South African Heart Disease dataset,
+saved the object as “heart_data”, and ensured the data was properly loaded. Olivia defined 
 the user interface for the application that draws a histogram, which includes a 
 sidebar, main panel, “Analyze” button, and displays of the interactive visualizations, 
 summary statistics, and logistic regression results. Olivia defined the server 

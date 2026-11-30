@@ -21,8 +21,9 @@ library(DT)
 library(broom)
 
 #Import data set and set it to an object called heart_data
-heart_data <- read.table("https://hastie.su.domains/ElemStatLearn/datasets/SAheart.data",
+heart_data <- read.table("SAheart.data",
                          sep=",",head=T,row.names=1)
+
 #Ensuring that the data loaded into the object correctly
 #View(heart_data)
 

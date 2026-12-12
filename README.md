@@ -54,15 +54,16 @@ Use File -> New Project -> Version Control -> Git, paste GitHub repository URL.
 2. Within RStudio, open the app.R script.
 3. Ensure the South African Heart Disease study data is available in the 
 assignment directory.
-3. Required R packages are installed and loaded. Use install.packages() to 
+4. Required R packages are installed and loaded. Use install.packages() to 
 install packages (ex. shiny, ggplot2, dplyr, DT, broom). Use library() to 
 load the packages and dependencies.
-3. Run the application using the “Run App” button in Rstudio or the command 
+5. Run the application using the “Run App” button in Rstudio or the command 
 “shinyApp(ui = ui, server = server).
-3. The application will appear as a pop-up and users can use the selection 
+6. The application will appear as a pop-up and users can use the selection 
 features to view corresponding visualizations, summary statistics, and logistic 
 regression results. 
-3. Knit the app.RMD using R Markdown to create a reproducible report.
+7. Knit the app.RMD using R Markdown to create a reproducible report.
+8. Deploy application using ShinyApps.io.
 
 **Version Control Workflow:**
 1. The GitHub repository was created by Olivia Varholak, where the app.R, 
@@ -83,12 +84,16 @@ regression, using “downloadButton()” in the user interface and “downloadHa
 in the server logic. Zaiba added in variable labels to display full names of 
 variables in the corresponding boxplots. Zaiba provided commentary explaining the 
 usage of each code and sent a pull request, which was merged by Olivia. 
-5. README file was updated with detailed activities for the assignment and 
+5. Under the "Codes-Updates" branch, the risk factor and outcome variable labels
+were updated, dashboard introduction was expanded, color scheme consistency was
+improved, explanations of odd rations, confidence intervals, and p-values were added,
+logistic regression result automatic interpretations were incorporated, and 
+statistical limitations and association versus causation were clarified.
+6. README file was updated with detailed activities for the assignment and 
 instructions for running the application, under the “README-Updates” branch. 
-Zaiba sent the pull request and Olivia merged. 
-6. Once all branches were merged, Olivia and Zaiba pulled the main branch to 
+7. Once all branches were merged, Olivia and Zaiba pulled the main branch to 
 ensure all copies were updated as the repository and ran the application. 
-7. Lastly, with all tasks complete, the Rmd file was knitted and a 
+8. Lastly, with all tasks complete, the Rmd file was knitted and a 
 finalized reproducible report was created. The Shiny application was deployed 
 using ShinyApps.io.
 

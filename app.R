@@ -79,6 +79,236 @@ prop.table(table(heart_data$chd_status))*100
 
 # Define UI for application that draws a histogram
 ui <- fluidPage(
+  #Adding a customized color theme for the app
+  theme = bs_theme(
+    version = 5,
+    bg = "#FFFFFF",
+    fg = "#343A40",
+    primary = "#788CC5",
+    secondary = "#AFA5D6",
+    base_font = "Arial"
+  ),
+  #Incorporating CSS styling to refine theme for the app
+  tags$head(
+    tags$style(HTML("
+
+      body {
+        background-color: #FFFFFF;
+      }
+
+      .well {
+        background-color: #F3F5FB;
+        border: 1px solid #E6E9F3;
+        border-radius: 12px;
+        box-shadow: none;
+      }
+
+      h2, h3 {
+        color: #596B9B;
+        font-weight: 600;
+      }
+
+      .btn-primary {
+        background-color: #788CC5;
+        border-color: #788CC5;
+        border-radius: 7px;
+      }
+
+      .btn-primary:hover {
+        background-color: #596B9B;
+        border-color: #596B9B;
+      }
+
+      .form-control {
+        border-radius: 7px;
+        border-color: #E0E4EF;
+      }
+
+      hr {
+        border-color: #E8EAF2;
+      }
+
+      .shiny-text-output {
+        color: #596B9B;
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      /* Rounded sidebar */
+      .well {
+        border-radius: 16px;
+      }
+
+      /* Rounded graph area */
+      #riskPlot {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        background-color: white;
+}
+
+      #riskPlot img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+}
+
+      /* Rounded input dropdown */
+      .selectize-input {
+        border-radius: 9px !important;
+      }
+
+      /* Rounded buttons */
+      .btn {
+        border-radius: 9px;
+      }
+
+      /* Rounded data tables */
+      .dataTables_wrapper {
+        border-radius: 12px;
+        overflow-x: auto; 
+      }
+      
+       /* Softer overall dashboard spacing */
+      .container-fluid {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      /* More rounded sidebar */
+      .well {
+        border-radius: 18px;
+        padding: 20px;
+        border: 1px solid #E6E9F3;
+        box-shadow: 0 3px 12px rgba(90, 105, 150, 0.06);
+      }
+
+      /* Softer section headings */
+      h2, h3, h4 {
+        letter-spacing: 0.2px;
+      }
+
+      /* Rounded graph container */
+      #riskPlot {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 16px;
+        background-color: #FFFFFF;
+      }
+
+      #riskPlot img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+      }
+
+      /* Rounded data tables */
+      .dataTables_wrapper {
+        border-radius: 14px;
+        overflow-x: auto;
+      }
+
+      /* Softer table appearance */
+      table.dataTable {
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      /* Rounded buttons */
+      .btn {
+        border-radius: 10px;
+        padding: 8px 16px;
+        transition: background-color 0.2s ease;
+      }
+
+      /* Rounded dropdowns */
+      .selectize-input {
+        border-radius: 10px !important;
+      }
+
+      /* Softer section dividers */
+      hr {
+        border-color: #E9ECF5;
+        margin-top: 25px;
+        margin-bottom: 25px;
+      }
+      
+      /* Rounded dashboard sections */
+      .dashboard-section {
+        background-color: #FFFFFF;
+        border: 1px solid #E7EAF3;
+        border-radius: 18px;
+        padding: 22px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 12px rgba(90, 105, 150, 0.05);
+      }
+
+      /* Rounded section headings */
+      .dashboard-section h3 {
+        color: #596B9B;
+        margin-top: 0;
+        margin-bottom: 18px;
+      }
+
+      /* Keep graphs within rounded sections */
+      .dashboard-section .shiny-plot-output {
+        max-width: 100%;
+      }
+
+      /* Keep tables responsive without clipping */
+      .dashboard-section .dataTables_wrapper {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      /* Section descriptions */
+      .section-description {
+        color: #7A8193;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-top: -5px;
+        margin-bottom: 16px;
+      }
+
+      /* Smaller Variable B heading */
+      .variable-b-heading {
+        font-size: 16px;
+        color: #596B9B;
+        font-weight: 600;
+        margin-top: 15px;
+        margin-bottom: 5px;
+      }
+      /* Rounded summary statistic cards */
+      .stat-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E7EAF3;
+        border-radius: 18px;
+        padding: 18px 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 3px 12px rgba(90, 105, 150, 0.05);
+        min-height: 105px;
+      }
+
+      /* Statistic headings */
+      .stat-card h4 {
+        color: #596B9B;
+        font-size: 17px;
+        font-weight: 500;
+        margin-top: 0;
+        margin-bottom: 10px;
+      }
+
+      /* Statistic values */
+      .stat-card .shiny-text-output {
+        color: #596B9B;
+        font-size: 25px;
+        font-weight: 700;
+}
+    "))
+    
+  ),
+  
+  
   #Creating the title of the Shiny App dashboard
   titlePanel("South African Heart Disease Dashboard"),
   
@@ -92,6 +322,10 @@ ui <- fluidPage(
     sidebarPanel(
       #The h3 function has to do with the sizing of the headings within the app
       h3("User Inputs"),
+      p("Select a cardiovascular risk factor to investigate its relationship
+   with coronary heart disease. Click Analyze to update the results.",
+        class = "section-description"
+      ),
       #Creating a dropdown menu that allows for users to select Variable A
       selectInput(
         inputId="variableA",
@@ -102,89 +336,133 @@ ui <- fluidPage(
                   "Age"="age")
       ),
       
-        #Set Variable B to a fixed variable
-        #The h4 function has to do with the sizing of the headings within the app.
-        #This heading is smaller than others
-        h4("Variable B:"),
-        p("Coronary Heart Disease (CHD)"),
+      #Set Variable B to a fixed variable
+      #The h6 function has to do with the sizing of the headings within the app.
+      #This heading is smaller than others
+      h6("Variable B:"),
+      p("Coronary Heart Disease (CHD)"),
+      
+      #Create the Analyze button using the actionButton function
+      actionButton(inputId="analyze", label="Analyze")
+    ),
+    
+    #Create a main panel
+    mainPanel(
+      #Display general statistics about the data set
+      #The fluidRow function allows the outputs to be on the same row
+      fluidRow(
         
-        #Create the Analyze button using the actionButton function
-        actionButton(inputId="analyze", label="Analyze")
+        #Display the total number of individuals
+        #The h4 function creates the heading
+        column(4,
+               div( class = "stat-card",
+               #The h4 function is creating a smaller font heading 
+               h4("Total Participants"),
+               p("Total number of individuals included in the dataset.",
+                 class = "section-description"),
+               #The textOutput function is creating a place in the UI to display
+               #the results
+               textOutput("totalParticipants"))),
+        
+        #Display the number of individuals with CHD
+        column(4,
+               div( class = "stat-card",
+               #The h4 function is creating a smaller font heading 
+               h4("CHD Cases"),
+               p("Number of participants diagnosed with coronary heart disease (CHD).",
+                 class = "section-description"),
+               #The textOutput function is creating a place in the UI to display
+               #the results
+               textOutput("chdCases"))),
+        
+        #Display the percentage of individuals with CHD
+        column(4,
+               div( class = "stat-card",
+               #The h4 function is creating a smaller font heading
+               h4("CHD Percentage"),
+               p("Percentage of participants diagnosed with coronary heart disease (CHD).",
+                 class = "section-description"),
+               #The textOutput function is creating a place in the UI to display
+               #the results
+               textOutput("chdPercentage")))
       ),
       
-      #Create a main panel
-      mainPanel(
-        #Display general statistics about the data set
-        #The fluidRow function allows the outputs to be on the same row
-        fluidRow(
-          
-          #Display the total number of individuals
-          #The h4 function creates the heading
-          column(4,
-                 #The h4 function is creating a smaller font heading 
-                 h4("Total Participants"),
-                 #The textOutput function is creating a place in the UI to display
-                 #the results
-                 textOutput("totalParticipants")),
-          
-          #Display the number of individuals with CHD
-          column(4,
-                 #The h4 function is creating a smaller font heading 
-                 h4("CHD Cases"),
-                 #The textOutput function is creating a place in the UI to display
-                 #the results
-                 textOutput("chdCases")),
-          
-          #Display the percentage of individuals with CHD
-          column(4,
-                 #The h4 function is creating a smaller font heading
-                 h4("CHD Percentage"),
-                 #The textOutput function is creating a place in the UI to display
-                 #the results
-                 textOutput("chdPercentage"))
-        ),
-        
-        #Create a horizontal line to separate sections using the hr function
-        hr(),
-        
-        #Display interactive visualizations
+      #Create a horizontal line to separate sections using the hr function
+      hr(),
+      
+      #Display interactive visualizations
+      div(
+        class = "dashboard-section",
         #The h3 function is creating a heading
         h3("Interactive Visualization"),
+        p(
+          "Explore how the selected cardiovascular risk factor differs
+   between participants with and without CHD.",
+          class = "section-description"
+        ),
         #The plotOutput function is creating a place in the UI to display the plot
         #that is created in the server section
-        plotOutput("riskPlot"),
-        
-        #Create a horizontal line to separate sections using the hr function
-        hr(),
-        
-        #Display the summary statistics
+        plotOutput(
+          "riskPlot",
+          width = "100%",
+          height = "400px"
+        )
+      ),
+      
+      #Create a horizontal line to separate sections using the hr function
+      hr(),
+      
+      #Display the summary statistics
+      div(
+        class = "dashboard-section",
         #The h3 function is creating a heading
         h3("Summary Statistics"),
+        p(
+          "Descriptive statistics summarize the selected risk factor
+   by CHD status.",
+          class = "section-description"
+        ),
         #The plotOutput function is creating a place in the UI to display the plot
         #that is created in the server section
         DTOutput("summaryStats"),
-        
         #The downloadButton will allow users to download the summary statistics
-        downloadButton("downloadSummary", "Download Summary Statistics"),
-        
-        #Create a horizontal line to separate sections using the hr function
-        hr(),
-        
-        #Display logistic regression results
+        downloadButton(
+          "downloadSummary",
+          "Download Summary Statistics"
+        )
+      ),
+      
+      #Create a horizontal line to separate sections using the hr function
+      hr(),
+      
+      #Display logistic regression results
+      div(
+        class = "dashboard-section",
         #The h3 function is creating a heading
         h3("Logistic Regression Results"),
+        p(
+          "Logistic regression evaluates the association between the
+   selected cardiovascular risk factor and CHD using odds ratios,
+   95% confidence intervals, and p-values.",
+          class = "section-description"
+        ),
         #The plotOutput function is creating a place in the UI to display the plot
         #that is created in the server section
         DTOutput("regressionResults"),
-        
         #The downloadButton will allow used to download the logistic regression results
-        downloadButton("downloadRegression", "Download Logistic Regression Results")
-      )
-      )
+        downloadButton(
+          "downloadRegression",
+          "Download Logistic Regression Results"
+        )
+      ),
+      
+
     )
+  )
+)
 
 
-  
+
 
 # Define server logic required to draw a histogram
 server <- function(input, output) {
@@ -213,7 +491,7 @@ server <- function(input, output) {
     #The table function counts the number of individuals with CHD and without CHD
     table(Data()$chd_status)["CHD"]
   })
-
+  
   #Determine the percentage of participants with CHD
   #The renderText() function converts the results into displayable text
   output$chdPercentage <- renderText({
@@ -243,37 +521,59 @@ server <- function(input, output) {
     
     #Determine if the selected variable is numerical
     if (is.numeric(Data()[[variable]])) {
-  
-    #Create a boxplot to compare the selected cardiovascular risk factor between
-    #individuals with and without CHD. The .data[[variable]] section of the code 
-    #allows the y-axis to change based on the user input. The fill section changes
-    #the color of the boxes based on the CHD group(with CHD and without CHD)
-    ggplot(Data(), aes(x=chd_status, y=.data[[variable]],
-                     fill=chd_status)) +
-     geom_boxplot() +
-    
-      #Adding, variable labels, a title and axis labels to the boxplot
-labs(title=paste(switch(variable,
-                        sbp="Systolic Blood Pressure",
-                        tobacco="Tobacco Consumption",
-                        ldl="LDL Cholesterol",
-                        adiposity="Adiposity",
-                        typea="Type A Behavior",
-                        obesity="Obesity",
-                        alcohol="Alcohol Consumption",
-                        age="Age"),
-                 "by CHD Status"),
-     x="Coronary Heart Disease Status",
-     y=switch(variable,
-              sbp="Systolic Blood Pressure",
-              tobacco="Tobacco Consumption",
-              ldl="LDL Cholesterol",
-              adiposity="Adiposity",
-              typea="Type A Behavior",
-              obesity="Obesity",
-              alcohol="Alcohol Consumption",
-              age="Age"),
-     fill="CHD Status")
+      
+      #Create a boxplot to compare the selected cardiovascular risk factor between
+      #individuals with and without CHD. The .data[[variable]] section of the code 
+      #allows the y-axis to change based on the user input. The fill section changes
+      #the color of the boxes based on the CHD group(with CHD and without CHD)
+      ggplot(Data(), aes(x=chd_status, y=.data[[variable]],
+                         fill=chd_status)) +
+        geom_boxplot() +
+        
+        #Adding, variable labels, a title and axis labels to the boxplot
+        labs(title=paste(switch(variable,
+                                sbp="Systolic Blood Pressure",
+                                tobacco="Tobacco Consumption",
+                                ldl="LDL Cholesterol",
+                                adiposity="Adiposity",
+                                typea="Type A Behavior",
+                                obesity="Obesity",
+                                alcohol="Alcohol Consumption",
+                                age="Age"),
+                         "by CHD Status"),
+             x="Coronary Heart Disease Status",
+             y=switch(variable,
+                      sbp="Systolic Blood Pressure",
+                      tobacco="Tobacco Consumption",
+                      ldl="LDL Cholesterol",
+                      adiposity="Adiposity",
+                      typea="Type A Behavior",
+                      obesity="Obesity",
+                      alcohol="Alcohol Consumption",
+                      age="Age"),
+             fill="CHD Status") +
+       
+         #Adding in a color scheme for the boxplot
+        scale_fill_manual(
+          values = c(
+            "No CHD" = "#A9B9E8",
+            "CHD" = "#AFA5D6"
+          )
+        ) +
+        
+        #Removing gray default layer and clearing up visual of boxplot
+        theme_minimal() +
+        theme(
+          plot.title = element_text(
+            color = "#596B9B",
+            face = "bold"
+          ),
+          panel.background = element_rect(fill = "white"),
+          plot.background = element_rect(fill = "white"),
+          panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(color = "#E9ECF4"),
+          legend.position = "bottom"
+        )
     } else {
       
       #Create a bar chart if the selected cardiovascular risk factor is categorical
@@ -285,28 +585,143 @@ labs(title=paste(switch(variable,
         labs(title="Family History by CHD Status",
              x="Family History",
              y="Frequency",
-             fill="CHD Status")
+             fill="CHD Status") +
+      
+          #Adding in a color scheme for the bar chart
+        scale_fill_manual(
+          values = c(
+            "No CHD" = "#A9B9E8",
+            "CHD" = "#AFA5D6"
+          )
+        ) +
+        
+        #Removing gray default layer and clearing up visual of bar chart
+        theme_minimal() +
+        theme(
+          plot.title = element_text(
+            color = "#596B9B",
+            face = "bold"
+          ),
+          panel.background = element_rect(fill = "white"),
+          plot.background = element_rect(fill = "white"),
+          panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(color = "#E9ECF4"),
+          legend.position = "bottom"
+        )
     }
   })
   
-    #Calculate the summary statistics. The renderDt function allows the data table
-    #to be shown in the UI
-    output$summaryStats <- renderDT({
-      #Need to identify which risk factor that the user selected
+  #Calculate the summary statistics. The renderDt function allows the data table
+  #to be shown in the UI
+  output$summaryStats <- renderDT({
+    #Need to identify which risk factor that the user selected
+    variable <- selectedVariable()
+    
+    #Determine if the selected variable is numerical
+    if (is.numeric(Data()[[variable]])) {
+      
+      #Calculate summary statistics by CHD status. %>%, also known as the pipe
+      #operator allows the results of this function to be passed directly into
+      #the next function
+      Data() %>%
+        #The group_by function groups based on the CHD status of the individuals 
+        #in the data set (without CHD and with CHD)
+        group_by(chd_status) %>%
+        #The summaries function will calculate the summary statistics based on the 
+        #groups summarized above. 
+        summarise(
+          Sample_Size = n(),
+          Mean = round(mean(.data[[variable]]),2),
+          Median = round(median(.data[[variable]]),2),
+          SD = round(sd(.data[[variable]]),2),
+          Minimum = round(min(.data[[variable]]),2),
+          Maximum = round(max(.data[[variable]]),2)
+        )
+    } else {
+      
+      #Calculate summary statistics for categorical variables
+      Data() %>%
+        #The group_by function will group based on CHD status as well as family history
+        group_by(chd_status, famhist) %>%
+        #The frequency is calculated based on the groups listed above.
+        #.groups="drop_last" allows for the CHD grouping to stay
+        summarise(Frequency = n(), .groups="drop_last") %>%
+        #The mutate function creates a new column called Percentage
+        mutate(Percentage = round(Frequency/sum(Frequency)*100,2)) %>%
+        #The ungroup function removes the remaining grouping
+        ungroup()
+    }
+  })
+  
+  #Perform logistic regression
+  output$regressionResults <- renderDT({
+    
+    #Identify which cardiovascular risk factor the user selected
+    variable <- selectedVariable()
+    
+    #Create a dynamic logistic regression formula
+    #The as.formula function converts the text into a statistical formula
+    formula <- as.formula(paste("chd ~", variable))
+    
+    #Perform binary logistic regression
+    #The glm function fits a generalized linear model
+    #The family=binomial specifies binary logistic regression
+    model <- glm(formula, data=Data(), family=binomial)
+    
+    #Calculate odds ratios and 95% confidence intervals
+    #The tidy function organizes the regression results into a table
+    tidy(model, exponentiate=TRUE, conf.int=TRUE, conf.level=0.95) %>%
+      
+      #Remove the intercept from the table
+      filter(term != "(Intercept)") %>%
+      
+      #Select and rename the columns of interest
+      select(
+        Risk_Factor = term,
+        Odds_Ratio = estimate,
+        Lower_CI = conf.low,
+        Upper_CI = conf.high,
+        P_Value = p.value
+      ) %>%
+      
+      #Determine statistical significance and round the regression results
+      #The mutate function creates or modifies columns
+      mutate(
+        #The ifelse function determines statistical significance by comparing 
+        #the p-value to a significance level of 0.05
+        Significance = ifelse(P_Value < 0.05,
+                              "Statistically Significant",
+                              "Not Statistically Significant"),
+        #Round the following to 3 decimal places
+        Odds_Ratio = round(Odds_Ratio,3),
+        Lower_CI = round(Lower_CI,3),
+        Upper_CI = round(Upper_CI,3),
+        #The signif function rounds the p-value to three significant figures 
+        #rather than three decimal places
+        P_Value = signif(P_Value,3)
+        
+      )
+  })
+  
+  #Allow users to download the summary statistics
+  output$downloadSummary <- downloadHandler(
+    
+    #Name the downloaded file
+    filename = function() {
+      "Summary_Statistics.csv"
+    },
+    
+    #Create the downloadable CSV file
+    content = function(file) {
+      
+      #Identify the selected cardiovascular risk factor
       variable <- selectedVariable()
       
-      #Determine if the selected variable is numerical
+      #Calculate summary statistics for numerical variables
       if (is.numeric(Data()[[variable]])) {
         
-        #Calculate summary statistics by CHD status. %>%, also known as the pipe
-        #operator allows the results of this function to be passed directly into
-        #the next function
-        Data() %>%
-          #The group_by function groups based on the CHD status of the individuals 
-          #in the data set (without CHD and with CHD)
+        summaryData <- Data() %>%
           group_by(chd_status) %>%
-          #The summaries function will calculate the summary statistics based on the 
-          #groups summarized above. 
           summarise(
             Sample_Size = n(),
             Mean = round(mean(.data[[variable]]),2),
@@ -315,167 +730,74 @@ labs(title=paste(switch(variable,
             Minimum = round(min(.data[[variable]]),2),
             Maximum = round(max(.data[[variable]]),2)
           )
+        
       } else {
         
-        #Calculate summary statistics for categorical variables
-        Data() %>%
-          #The group_by function will group based on CHD status as well as family history
+        #Calculate frequencies and percentages for categorical variables
+        summaryData <- Data() %>%
           group_by(chd_status, famhist) %>%
-          #The frequency is calculated based on the groups listed above.
-          #.groups="drop_last" allows for the CHD grouping to stay
           summarise(Frequency = n(), .groups="drop_last") %>%
-          #The mutate function creates a new column called Percentage
           mutate(Percentage = round(Frequency/sum(Frequency)*100,2)) %>%
-          #The ungroup function removes the remaining grouping
           ungroup()
       }
-    })
-    
-     #Perform logistic regression
-      output$regressionResults <- renderDT({
       
-      #Identify which cardiovascular risk factor the user selected
+      #Write the results into a CSV file
+      write.csv(summaryData, file, row.names=FALSE)
+    }
+  )
+  
+  #Allow users to download the logistic regression results
+  output$downloadRegression <- downloadHandler(
+    
+    #Name the downloaded file
+    filename = function() {
+      "Logistic_Regression_Results.csv"
+    },
+    
+    #Create the downloadable CSV file
+    content = function(file) {
+      
+      #Identify the selected cardiovascular risk factor
       variable <- selectedVariable()
       
-        #Create a dynamic logistic regression formula
-        #The as.formula function converts the text into a statistical formula
-        formula <- as.formula(paste("chd ~", variable))
+      #Create the logistic regression formula
+      formula <- as.formula(paste("chd ~", variable))
       
-        #Perform binary logistic regression
-        #The glm function fits a generalized linear model
-        #The family=binomial specifies binary logistic regression
-        model <- glm(formula, data=Data(), family=binomial)
+      #Perform binary logistic regression
+      model <- glm(formula, data=Data(), family=binomial)
       
-        #Calculate odds ratios and 95% confidence intervals
-        #The tidy function organizes the regression results into a table
-        tidy(model, exponentiate=TRUE, conf.int=TRUE, conf.level=0.95) %>%
-          
-          #Remove the intercept from the table
-          filter(term != "(Intercept)") %>%
-          
-          #Select and rename the columns of interest
-          select(
-            Risk_Factor = term,
-            Odds_Ratio = estimate,
-            Lower_CI = conf.low,
-            Upper_CI = conf.high,
-            P_Value = p.value
-          ) %>%
-          
-          #Determine statistical significance and round the regression results
-          #The mutate function creates or modifies columns
-          mutate(
-            #The ifelse function determines statistical significance by comparing 
-            #the p-value to a significance level of 0.05
-            Significance = ifelse(P_Value < 0.05,
-                                  "Statistically Significant",
-                                  "Not Statistically Significant"),
-            #Round the following to 3 decimal places
-            Odds_Ratio = round(Odds_Ratio,3),
-            Lower_CI = round(Lower_CI,3),
-            Upper_CI = round(Upper_CI,3),
-            #The signif function rounds the p-value to three significant figures 
-            #rather than three decimal places
-            P_Value = signif(P_Value,3)
-            
-          )
-    })
+      #Calculate odds ratios and 95% confidence intervals
+      regressionData <- tidy(model, exponentiate=TRUE,
+                             conf.int=TRUE, conf.level=0.95) %>%
+        
+        #Remove the intercept
+        filter(term != "(Intercept)") %>%
+        
+        #Select and rename the columns
+        select(
+          Risk_Factor = term,
+          Odds_Ratio = estimate,
+          Lower_CI = conf.low,
+          Upper_CI = conf.high,
+          P_Value = p.value
+        ) %>%
+        
+        #Determine statistical significance and round results
+        mutate(
+          Significance = ifelse(P_Value < 0.05,
+                                "Statistically Significant",
+                                "Not Statistically Significant"),
+          Odds_Ratio = round(Odds_Ratio,3),
+          Lower_CI = round(Lower_CI,3),
+          Upper_CI = round(Upper_CI,3),
+          P_Value = signif(P_Value,3)
+        )
       
-      #Allow users to download the summary statistics
-      output$downloadSummary <- downloadHandler(
-        
-        #Name the downloaded file
-        filename = function() {
-          "Summary_Statistics.csv"
-        },
-        
-        #Create the downloadable CSV file
-        content = function(file) {
-          
-          #Identify the selected cardiovascular risk factor
-          variable <- selectedVariable()
-          
-          #Calculate summary statistics for numerical variables
-          if (is.numeric(Data()[[variable]])) {
-            
-            summaryData <- Data() %>%
-              group_by(chd_status) %>%
-              summarise(
-                Sample_Size = n(),
-                Mean = round(mean(.data[[variable]]),2),
-                Median = round(median(.data[[variable]]),2),
-                SD = round(sd(.data[[variable]]),2),
-                Minimum = round(min(.data[[variable]]),2),
-                Maximum = round(max(.data[[variable]]),2)
-              )
-            
-          } else {
-            
-            #Calculate frequencies and percentages for categorical variables
-            summaryData <- Data() %>%
-              group_by(chd_status, famhist) %>%
-              summarise(Frequency = n(), .groups="drop_last") %>%
-              mutate(Percentage = round(Frequency/sum(Frequency)*100,2)) %>%
-              ungroup()
-          }
-          
-          #Write the results into a CSV file
-          write.csv(summaryData, file, row.names=FALSE)
-        }
-      )
-      
-      #Allow users to download the logistic regression results
-      output$downloadRegression <- downloadHandler(
-        
-        #Name the downloaded file
-        filename = function() {
-          "Logistic_Regression_Results.csv"
-        },
-        
-        #Create the downloadable CSV file
-        content = function(file) {
-          
-          #Identify the selected cardiovascular risk factor
-          variable <- selectedVariable()
-          
-          #Create the logistic regression formula
-          formula <- as.formula(paste("chd ~", variable))
-          
-          #Perform binary logistic regression
-          model <- glm(formula, data=Data(), family=binomial)
-          
-          #Calculate odds ratios and 95% confidence intervals
-          regressionData <- tidy(model, exponentiate=TRUE,
-                                 conf.int=TRUE, conf.level=0.95) %>%
-            
-            #Remove the intercept
-            filter(term != "(Intercept)") %>%
-            
-            #Select and rename the columns
-            select(
-              Risk_Factor = term,
-              Odds_Ratio = estimate,
-              Lower_CI = conf.low,
-              Upper_CI = conf.high,
-              P_Value = p.value
-            ) %>%
-            
-            #Determine statistical significance and round results
-            mutate(
-              Significance = ifelse(P_Value < 0.05,
-                                    "Statistically Significant",
-                                    "Not Statistically Significant"),
-              Odds_Ratio = round(Odds_Ratio,3),
-              Lower_CI = round(Lower_CI,3),
-              Upper_CI = round(Upper_CI,3),
-              P_Value = signif(P_Value,3)
-            )
-          
-          #Write the results into a CSV file
-          write.csv(regressionData, file, row.names=FALSE)
-        }
-      )
+      #Write the results into a CSV file
+      write.csv(regressionData, file, row.names=FALSE)
+    }
+  )
 }
-  
+
 #Run the application 
 shinyApp(ui = ui, server = server)

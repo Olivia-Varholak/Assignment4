@@ -315,9 +315,13 @@ ui <- fluidPage(
   #Creating the title of the Shiny App dashboard
   titlePanel("South African Heart Disease Dashboard"),
   
-  #Creating a section that allows the user to understand the purpose of the dashboard
-  p("Investigating assocaitions between cardiovascular risk factors and coronary
-    heart disease (CHD)."),
+  #Provide an introduction explaining the purpose of the dashboard
+  #and the statistical tools available to the user.
+  p("This interactive dashboard investigates the association between 
+   cardiovascular risk factors and coronary heart disease (CHD). 
+   Users can explore interactive visualizations, descriptive statistics, 
+   and logistic regression results to better understand how individual 
+   cardiovascular risk factors are associated with CHD."),
   
   #Create a layout with a sidebar and a main panel
   sidebarLayout(
@@ -332,18 +336,18 @@ ui <- fluidPage(
       #Creating a dropdown menu that allows for users to select Variable A
       selectInput(
         inputId="variableA",
-        label="Variable A: Select a Cardiovascular Risk Factor",
+        label="Select a Cardiovascular Risk Factor",
         choices=c("Systolic Blood Pressure"="sbp", "Tobacco Consumption"="tobacco",
                   "LDL Cholesterol"="ldl", "Adiposity"="adiposity", "Family History"="famhist",
                   "Type A Behavior"="typea", "Obesity"="obesity", "Alcohol Consumption"="alcohol",
                   "Age"="age")
       ),
       
-      #Set Variable B to a fixed variable
-      #The h6 function has to do with the sizing of the headings within the app.
-      #This heading is smaller than others
-      h6("Variable B:"),
-      p("Coronary Heart Disease (CHD)"),
+      #Display the fixed outcome variable used in the analysis.
+      #Coronary heart disease status is the dependent variable
+      #for all visualizations and logistic regression analyses.
+      h6("Outcome Variable:"),
+      p("Coronary Heart Disease (CHD) Status"),
       
       #Create the Analyze button using the actionButton function
       actionButton(inputId="analyze", label="Analyze")
@@ -425,8 +429,8 @@ ui <- fluidPage(
    by CHD status.",
           class = "section-description"
         ),
-        #The plotOutput function is creating a place in the UI to display the plot
-        #that is created in the server section
+        #The DTOutput function creates a place in the UI to display the logistic 
+        #regression results calculated in the server section.
         DTOutput("summaryStats"),
         #The downloadButton will allow users to download the summary statistics
         downloadButton(
@@ -452,6 +456,96 @@ ui <- fluidPage(
         #The plotOutput function is creating a place in the UI to display the plot
         #that is created in the server section
         DTOutput("regressionResults"),
+        
+        #Create a heading for the interpretation of the selected risk factor
+        h4("Interpretation of Selected Risk Factor"),
+        
+        #The uiOutput function creates a place in the application
+        #to display the interpretation generated in the server section.
+        #The interpretation will change based on the selected risk factor.
+        uiOutput("regressionInterpretation"),
+        
+        #Create a horizontal line to separate the interpretation
+        #from the general explanation of logistic regression.
+        hr(),
+        
+        #Create a heading for the general explanation of logistic regression
+        h4("Understanding the Logistic Regression Results"),
+        
+        p("Logistic regression evaluates the association between 
+   the selected cardiovascular risk factor and the odds 
+   of having coronary heart disease (CHD)."),
+        
+        #Explain what an odds ratio represents.
+        h5("Odds Ratio (OR)"),
+        
+        p("An odds ratio measures how the odds of having CHD change 
+   with a one-unit increase in a numerical risk factor or 
+   compared to a reference category for a categorical 
+   risk factor."),
+        
+        #Explain how to interpret the different odds ratio values.
+        tags$ul(
+          tags$li("OR greater than 1: Associated with higher odds of CHD."),
+          tags$li("OR equal to 1: No estimated association with CHD."),
+          tags$li("OR less than 1: Associated with lower odds of CHD.")
+        ),
+        
+        #Provide an example to help users interpret odds ratios.
+        p("For example, an odds ratio of 1.20 represents 20% higher 
+   odds of CHD, while an odds ratio of 0.80 represents 
+   20% lower odds of CHD."),
+        
+        #Clarify that odds and probabilities are not equivalent.
+        p("Odds ratios describe changes in odds, not changes in 
+   probability. An association does not necessarily 
+   indicate causation.",
+          class = "section-description"),
+        
+        #Create a heading for the confidence interval explanation
+        h5("95% Confidence Interval (CI)"),
+        
+        #Explain to the user what a confidence interval means
+        p("A 95% confidence interval provides a range of plausible 
+   values for the true odds ratio and helps users understand 
+   the uncertainty associated with the estimated odds ratio."),
+        
+        #Create a bulleted list to help users understand how to 
+        #interpret their confidence interval results
+        tags$ul(
+          tags$li("An interval entirely above 1 suggests higher odds of CHD."),
+          tags$li("An interval entirely below 1 suggests lower odds of CHD."),
+          tags$li("An interval that includes 1 indicates that no association 
+          remains a plausible explanation.")
+        ),
+        
+        #Explain the difference between narrow and wide confidence intervals
+        p("Narrower confidence intervals generally indicate more 
+   precise estimates, while wider confidence intervals 
+   indicate greater uncertainty."),
+        
+        #Create a heading for the p-value explanation
+        h5("P-Value"),
+        
+        #Explain to the user what a p-value means
+        p("A p-value measures how compatible the observed results 
+   are with the null hypothesis of no association between 
+   the selected cardiovascular risk factor and CHD."),
+        
+        #Create a bulleted list to help users determine if their 
+        #results are statistically significant
+        tags$ul(
+          tags$li("P-value less than 0.05: Statistically significant association."),
+          tags$li("P-value greater than or equal to 0.05: Not statistically significant.")
+        ),
+        
+        #Help users understand what statistical significance does 
+        #and does not tell them about their results
+        p("Statistical significance does not necessarily indicate 
+   clinical importance. A result that is not statistically 
+   significant does not prove that no association exists.",
+          class = "section-description"),
+        
         #The downloadButton will allow used to download the logistic regression results
         downloadButton(
           "downloadRegression",
@@ -690,6 +784,21 @@ server <- function(input, output) {
       #Determine statistical significance and round the regression results
       #The mutate function creates or modifies columns
       mutate(
+        #Replace abbreviated variable names with full risk factor names
+        #to make the regression table easier for users to understand.
+        Risk_Factor = recode(
+          Risk_Factor,
+          sbp = "Systolic Blood Pressure",
+          tobacco = "Tobacco Consumption",
+          ldl = "LDL Cholesterol",
+          adiposity = "Adiposity",
+          famhistPresent = "Family History (Present vs. Absent)",
+          typea = "Type A Behavior",
+          obesity = "Obesity",
+          alcohol = "Alcohol Consumption",
+          age = "Age"
+        ),
+        
         #The ifelse function determines statistical significance by comparing 
         #the p-value to a significance level of 0.05
         Significance = ifelse(P_Value < 0.05,
@@ -703,7 +812,127 @@ server <- function(input, output) {
         #rather than three decimal places
         P_Value = signif(P_Value,3)
         
+      ) %>%
+      
+      #Rename the column headings to make the regression table
+      #easier for users to read and understand.
+      rename(
+        "Risk Factor" = Risk_Factor,
+        "Odds Ratio" = Odds_Ratio,
+        "Lower 95% CI" = Lower_CI,
+        "Upper 95% CI" = Upper_CI,
+        "P-Value" = P_Value
       )
+  })
+  
+  #Create an automatic interpretation of the logistic regression results.
+  #The renderUI function allows the interpretation to change based
+  #on the cardiovascular risk factor selected by the user.
+  output$regressionInterpretation <- renderUI({
+    
+    #Identify which cardiovascular risk factor the user selected.
+    variable <- selectedVariable()
+    
+    #Create the logistic regression formula using the selected risk factor.
+    formula <- as.formula(paste("chd ~", variable))
+    
+    #Perform logistic regression using the selected risk factor.
+    model <- glm(formula, data = Data(), family = binomial)
+    
+    #Calculate the odds ratio and p-value.
+    #Remove the intercept because we only want to interpret the risk factor.
+    results <- tidy(model, exponentiate = TRUE) %>%
+      filter(term != "(Intercept)")
+    
+    #Save the odds ratio and p-value so they can be used
+    #to create the interpretation.
+    oddsRatio <- results$estimate[1]
+    pValue <- results$p.value[1]
+    
+    #Calculate the percentage change in the odds of having CHD.
+    #The abs function ensures the percentage is nonnegative.
+    percentChange <- round(abs(oddsRatio - 1) * 100, 2)
+    
+    #Determine if the estimated odds of CHD increase or decrease.
+    direction <- ifelse(oddsRatio > 1, "higher", "lower")
+    
+    #Convert the variable names from the dataset into names
+    #that are easier for the user to understand.
+    variableName <- switch(
+      variable,
+      sbp = "systolic blood pressure",
+      tobacco = "tobacco consumption",
+      ldl = "LDL cholesterol",
+      adiposity = "adiposity",
+      famhist = "family history",
+      typea = "Type A behavior score",
+      obesity = "obesity",
+      alcohol = "alcohol consumption",
+      age = "age"
+    )
+    
+    #Create an interpretation based on the type of risk factor.
+    #Family history is categorical, so it must be interpreted
+    #differently from the numerical risk factors.
+    if (variable == "famhist") {
+      
+      #Identify the reference category and comparison category.
+      reference <- levels(Data()$famhist)[1]
+      comparison <- levels(Data()$famhist)[2]
+      
+      #Compare the odds of CHD between the two family history groups.
+      interpretation <- paste0(
+        "Participants with family history classified as ", comparison,
+        " have an estimated ", percentChange, "% ", direction,
+        " odds of having CHD compared to participants classified as ",
+        reference, "."
+      )
+      
+    } else {
+      
+      #Interpret the odds ratio for a one-unit increase
+      #in the selected numerical risk factor.
+      interpretation <- paste0(
+        "For every one-unit increase in ", variableName,
+        ", the estimated odds of having CHD are ",
+        percentChange, "% ", direction, "."
+      )
+    }
+    
+    #If the odds ratio is exactly 1, there is no estimated
+    #change in the odds of having CHD.
+    if (oddsRatio == 1) {
+      interpretation <- paste0(
+        "The estimated odds ratio for ", variableName,
+        " is 1, indicating no estimated change in the odds of CHD."
+      )
+    }
+    
+    #Use the p-value to determine whether the association
+    #is statistically significant at the 0.05 significance level.
+    if (pValue < 0.05) {
+      significance <- paste0(
+        "This association is statistically significant ",
+        "at the 0.05 significance level."
+      )
+    } else {
+      significance <- paste0(
+        "This association is not statistically significant ",
+        "at the 0.05 significance level. There is insufficient ",
+        "evidence to conclude that an association exists."
+      )
+    }
+    
+    #Display the interpretation and statistical significance
+    #in the UI section of the application.
+    tagList(
+      p(interpretation),
+      p(significance),
+      p("These results are not adjusted for other cardiovascular 
+       risk factors. An association does not necessarily 
+       indicate causation.",
+        class = "section-description")
+    )
   })
   
   #Allow users to download the summary statistics

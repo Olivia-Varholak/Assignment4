@@ -12,6 +12,8 @@
 #install.packages("dplyr")
 #install.packages("DT")
 #install.packages("broom")
+#install.packages("bslib")
+
 
 #Load all the packages
 library(shiny)
@@ -19,6 +21,7 @@ library(ggplot2)
 library(dplyr)
 library(DT)
 library(broom)
+library(bslib)
 
 #Import data set and set it to an object called heart_data
 heart_data <- read.table("SAheart.data",

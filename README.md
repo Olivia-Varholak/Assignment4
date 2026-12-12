@@ -37,7 +37,7 @@ and instructions for running the Shiny application.
 
 **Assignment Links:**
 - **GitHub Repository:** github.com/Olivia-Varholak/Assignment4.git 
-- **Shiny Application:**
+- **Shiny Application:** https://olivia-varholak.shinyapps.io/SAheart-Dashboard/
 
 **Data Description:**
 The South African Heart Disease study dataset has rows representing each participant 
